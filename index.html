@@ -210,7 +210,7 @@
             <div class="flow">
               <div class="node"><b>300+ hosts</b><small>CPU · memory · disk</small></div>
               <div class="arrow">→</div>
-              <div class="node"><b>ETL job</b><small>Django command<br>crontab, every minute</small></div>
+              <div class="node"><b>Data pipeline</b><small>crontab, every minute</small></div>
               <div class="arrow">→</div>
               <div class="node hot"><b>Redis + DB</b><small>live metrics in cache<br>tables in database</small></div>
               <div class="arrow">→</div>
@@ -224,7 +224,7 @@
             <dt>Problem</dt>
             <dd>The live dashboard queried the database directly for real-time metrics, and API responses took around 6 seconds.</dd>
             <dt>Solution</dt>
-            <dd>Built a per-minute ETL job that turns 200K+ raw records a day into dashboard-ready tables, and moved real-time metrics into a Redis cache served through Django REST Framework APIs.</dd>
+            <dd>Built a per-minute data pipeline that moves data processing out of the APIs, turning 200K+ raw records a day into dashboard-ready data, and moved real-time metrics into a Redis cache served through Django REST Framework APIs.</dd>
             <dt>Impact</dt>
             <dd class="impact">API response time dropped from 6s to 1s (83% faster).</dd>
           </dl>
@@ -237,7 +237,7 @@
             <div class="ctx">Government meteorological agency</div>
             <dl>
               <dt>Built</dt>
-              <dd>Observation data APIs, backed by scheduled ETL jobs that extract, clean, and load raw observation data into a dedicated database.</dd>
+              <dd>Incremental ETL every 10 minutes that turns per-minute observations from 1,000+ stations into validated data, served through Django REST Framework APIs with Redis caching.</dd>
             </dl>
             <div class="tags"><span class="tag">Django</span><span class="tag">REST API</span><span class="tag">ETL</span></div>
           </article>
